@@ -1351,4 +1351,4 @@ Editor
 
 Editor
 - Fixed jumps getting eaten in specific cases involving changes in gravity axis.
-- Fixed bug where you can stick to wall when moving away from them at very low velocity.
+- Fixed bug where you can stick to blocks when moving away from them at very low velocity.
