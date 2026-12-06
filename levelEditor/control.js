@@ -325,6 +325,7 @@ document.addEventListener("keydown", function (input) {
       case "KeyW":
         if (!input.shiftKey && !(input.ctrlKey || input.metaKey)) {
           control.up = true;
+          if (!player.xg && !input.repeat) jumpControl.up = true;
         }
         break;
       case "ArrowDown":
@@ -349,6 +350,7 @@ document.addEventListener("keydown", function (input) {
       case "KeyS":
         if (!input.shiftKey && !(input.ctrlKey || input.metaKey))
           control.down = true;
+          if (!player.xg && !input.repeat) jumpControl.down = true;
         break;
       case "ArrowLeft":
         if ((input.ctrlKey || input.metaKey) && input.shiftKey) {
@@ -372,6 +374,7 @@ document.addEventListener("keydown", function (input) {
       case "KeyA":
         if (!input.shiftKey && !(input.ctrlKey || input.metaKey))
           control.left = true;
+          if (player.xg && !input.repeat) jumpControl.left = true;
         break;
       case "ArrowRight":
         if ((input.ctrlKey || input.metaKey) && input.shiftKey) {
@@ -395,6 +398,7 @@ document.addEventListener("keydown", function (input) {
       case "KeyD":
         if (!input.shiftKey && !(input.ctrlKey || input.metaKey))
           control.right = true;
+          if (player.xg && !input.repeat) jumpControl.right = true;
         break;
       case "KeyE":
         if (isMobile) control.e = !control.e;
@@ -569,34 +573,29 @@ document.addEventListener("keyup", function (input) {
       case "ArrowLeft":
       case "KeyA":
         control.left = false;
-        if (!control.right && player.xg) player.canJump = true;
+        jumpControl.left = false;
         break;
       case "ArrowRight":
       case "KeyD":
         control.right = false;
-        if (!control.left && !control.space && player.xg) player.canJump = true;
+        jumpControl.right = false;
         break;
       case "ArrowUp":
       case "KeyW":
         control.up = false;
-        if (!control.down && !control.space && !player.xg)
-          player.canJump = true;
+        jumpControl.up = false;
         break;
       case "ArrowDown":
       case "KeyS":
         control.down = false;
-        if (!control.up && !control.space && !player.xg) player.canJump = true;
+        jumpControl.down = false;
         break;
       case "KeyE":
         control.e = false;
         break;
       case "Space":
         control.space = false;
-        if (
-          (!control.up && !control.down && !player.xg) ||
-          (!control.left && !control.right && player.xg)
-        )
-          player.canJump = true;
+        jumpControl.space = false;
         break;
       case "ShiftLeft":
       case "ShiftRight":

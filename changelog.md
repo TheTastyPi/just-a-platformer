@@ -1346,3 +1346,8 @@ Editor
 
 Editor
 - Fixed strange behavior when undo/redo-ing level size changes.
+
+### 5 Dec. 2026
+
+Editor
+- Fixed jumps getting eaten in specific cases involving changes in gravity axis.

@@ -15,7 +15,6 @@ const player = {
   currentJumps: 0,
   canWalljump: false,
   wallJumpDir: "left",
-  canJump: true,
   maxJumps: 1,
   moveSpeed: 600,
   jumpHeight: 205,
@@ -55,6 +54,13 @@ const control = {
   space: false,
   interact: false
 };
+const jumpControl = {
+  left: false,
+  right: false,
+  up: false,
+  down: false,
+  space: false
+}
 var level = [
   [1, 1, 1, 1, 1, 1, 1, 1, 1],
   [1, 0, 0, 0, 0, 0, 0, 0, 1],
@@ -1651,13 +1657,13 @@ function nextFrame(timeStamp) {
         if (player.yv > player.moveSpeed / (noFriction ? 6 : 1))
           player.yv = player.moveSpeed / (noFriction ? 6 : 1);
       }
+      let jumpInput = jumpControl.left || jumpControl.right || jumpControl.space;
       if (
-        (control.left || control.right || control.space) &&
-        player.canJump &&
+        jumpInput &&
         (player.currentJumps > 0 || player.godMode) &&
         !player.canWalljump
       ) {
-        player.canJump = false;
+        for (let i of ["left", "right", "space"]) jumpControl[i] = false;
         player.jumpOn = !player.jumpOn;
         drawLevel();
         player.xv = -Math.sign(player.g) * player.jumpHeight;
@@ -1674,13 +1680,13 @@ function nextFrame(timeStamp) {
         if (player.xv > player.moveSpeed / (noFriction ? 6 : 1))
           player.xv = player.moveSpeed / (noFriction ? 6 : 1);
       }
+      let jumpInput = jumpControl.up || jumpControl.down || jumpControl.space;
       if (
-        (control.up || control.down || control.space) &&
-        player.canJump &&
+        jumpInput &&
         (player.currentJumps > 0 || player.godMode) &&
         !player.canWalljump
       ) {
-        player.canJump = false;
+        for (let i of ["up", "down", "space"]) jumpControl[i] = false;
         player.jumpOn = !player.jumpOn;
         drawLevel();
         player.yv = -Math.sign(player.g) * player.jumpHeight;
@@ -1694,25 +1700,25 @@ function nextFrame(timeStamp) {
         control.space)
     ) {
       if (player.wallJumpDir === "left" && control.left) {
-        player.canJump = false;
+        for (let i of jumpControl) jumpControl[i] = false;
         player.jumpOn = !player.jumpOn;
         player.xv = -600;
         player.yv = -Math.sign(player.g) * player.jumpHeight;
       }
       if (player.wallJumpDir === "right" && control.right) {
-        player.canJump = false;
+        for (let i of jumpControl) jumpControl[i] = false;
         player.jumpOn = !player.jumpOn;
         player.xv = 600;
         player.yv = -Math.sign(player.g) * player.jumpHeight;
       }
       if (player.wallJumpDir === "up" && control.up) {
-        player.canJump = false;
+        for (let i of jumpControl) jumpControl[i] = false;
         player.jumpOn = !player.jumpOn;
         player.yv = -600;
         player.xv = -Math.sign(player.g) * player.jumpHeight;
       }
       if (player.wallJumpDir === "down" && control.down) {
-        player.canJump = false;
+        for (let i of jumpControl) jumpControl[i] = false;
         player.jumpOn = !player.jumpOn;
         player.yv = 600;
         player.xv = -Math.sign(player.g) * player.jumpHeight;
