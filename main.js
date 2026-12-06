@@ -364,24 +364,6 @@ function nextFrame(timeStamp) {
                 onBottom = true;
               }
             }
-            // bottom right corner
-            else if (x === bx2 && y === by2) {
-              if (
-                Math.abs(
-                  (x * blockSize - (player.x + playerSize)) /
-                    Math.max(1, Math.abs(player.xv))
-                ) <
-                  Math.abs(
-                    (y * blockSize - (player.y + playerSize)) /
-                      Math.max(1, Math.abs(player.yv))
-                  ) &&
-                !hasHitbox.includes(getBlockType(x - 1, y))
-              ) {
-                onRight = true;
-              } else if (!hasHitbox.includes(getBlockType(x, y - 1))) {
-                onBottom = true;
-              }
-            }
             // left bound
             else if (x === bx1) wallLeft = true;
             // right bound

@@ -1213,22 +1213,22 @@ function nextFrame(timeStamp) {
         // collision action
         let onFloor = false;
         if (wallLeft) {
-          player.x = ((bx1 + 1) * baseBlockSize) / 2;
+          player.x = Math.max(((bx1 + 1) * baseBlockSize) / 2, player.x);
           player.xv = Math.max(0, player.xv);
           if (player.g < 0 && player.xg && player.xv <= 0) onFloor = true;
         }
         if (wallRight) {
-          player.x = (bx2 * baseBlockSize) / 2 - player.size;
+          player.x = Math.min((bx2 * baseBlockSize) / 2 - player.size, player.x);
           player.xv = Math.min(0, player.xv);
           if (player.g > 0 && player.xg && player.xv >= 0) onFloor = true;
         }
         if (wallTop) {
-          player.y = ((by1 + 1) * baseBlockSize) / 2;
+          player.y = Math.max(((by1 + 1) * baseBlockSize) / 2, player.y);
           player.yv = Math.max(0, player.yv);
           if (player.g < 0 && !player.xg && player.yv <= 0) onFloor = true;
         }
         if (wallBottom) {
-          player.y = (by2 * baseBlockSize) / 2 - player.size;
+          player.y = Math.min((by2 * baseBlockSize) / 2 - player.size, player.y);
           player.yv = Math.min(0, player.yv);
           if (player.g > 0 && !player.xg && player.yv >= 0) onFloor = true;
         }
