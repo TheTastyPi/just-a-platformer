@@ -1700,25 +1700,25 @@ function nextFrame(timeStamp) {
         control.space)
     ) {
       if (player.wallJumpDir === "left" && control.left) {
-        for (let i of jumpControl) jumpControl[i] = false;
+        for (let i in jumpControl) jumpControl[i] = false;
         player.jumpOn = !player.jumpOn;
         player.xv = -600;
         player.yv = -Math.sign(player.g) * player.jumpHeight;
       }
       if (player.wallJumpDir === "right" && control.right) {
-        for (let i of jumpControl) jumpControl[i] = false;
+        for (let i in jumpControl) jumpControl[i] = false;
         player.jumpOn = !player.jumpOn;
         player.xv = 600;
         player.yv = -Math.sign(player.g) * player.jumpHeight;
       }
       if (player.wallJumpDir === "up" && control.up) {
-        for (let i of jumpControl) jumpControl[i] = false;
+        for (let i in jumpControl) jumpControl[i] = false;
         player.jumpOn = !player.jumpOn;
         player.yv = -600;
         player.xv = -Math.sign(player.g) * player.jumpHeight;
       }
       if (player.wallJumpDir === "down" && control.down) {
-        for (let i of jumpControl) jumpControl[i] = false;
+        for (let i in jumpControl) jumpControl[i] = false;
         player.jumpOn = !player.jumpOn;
         player.yv = 600;
         player.xv = -Math.sign(player.g) * player.jumpHeight;
